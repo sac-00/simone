@@ -1,0 +1,366 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-darker: #16162a;
+    --surface: #252540;
+    --surface-light: #2d2d4a;
+    --text-primary: #eaeaf0;
+    --text-secondary: #9a9ab0;
+    --accent: #6c63ff;
+    --accent-hover: #5a52e0;
+    --simon-red: #e74c3c;
+    --simon-green: #2ecc71;
+    --simon-blue: #3498db;
+    --simon-yellow: #f1c40f;
+    --simon-red-light: #ff6b5b;
+    --simon-green-light: #5dffa0;
+    --simon-blue-light: #6bc5ff;
+    --simon-yellow-light: #fff36b;
+    --border-radius: 16px;
+    --transition: 0.2s ease;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Header ===== */
+.app-header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+}
+
+.app-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--simon-red), var(--simon-yellow), var(--simon-green), var(--simon-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.05em;
+}
+
+.app-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+/* ===== Screens ===== */
+#app {
+    width: 100%;
+    max-width: 900px;
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen-title {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+/* ===== Menu / Games Grid ===== */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    padding: 0.5rem;
+}
+
+.game-card {
+    background: var(--surface);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--surface-light);
+}
+
+.game-card-coming-soon {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.game-card-coming-soon:hover {
+    transform: none;
+    border-color: transparent;
+    background: var(--surface);
+}
+
+.game-card-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--text-secondary);
+}
+
+/* Simon icon: 2x2 grid of colored dots */
+.simon-icon {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6px;
+    width: 64px;
+    height: 64px;
+}
+
+.simon-dot {
+    border-radius: 50%;
+    display: block;
+}
+
+.simon-dot-red    { background: var(--simon-red); }
+.simon-dot-green  { background: var(--simon-green); }
+.simon-dot-blue   { background: var(--simon-blue); }
+.simon-dot-yellow { background: var(--simon-yellow); }
+
+.game-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.game-card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== Game Screen ===== */
+#game-screen {
+    position: relative;
+}
+
+.back-button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--surface-light);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.back-button:hover {
+    background: var(--surface-light);
+    border-color: var(--accent);
+}
+
+.back-arrow {
+    font-size: 1.1rem;
+}
+
+#game-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Simon Game ===== */
+.simon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.simon-hud {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 2rem;
+}
+
+.simon-score-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.simon-score-value {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.simon-status {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    min-height: 1.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+.simon-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    width: min(80vw, 380px);
+    height: min(80vw, 380px);
+}
+
+.simon-pad {
+    border: none;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.simon-pad:focus-visible {
+    box-shadow: 0 0 0 3px var(--text-primary);
+}
+
+.simon-pad-red {
+    background: var(--simon-red);
+    border-radius: 100% 12px 12px 12px;
+}
+
+.simon-pad-green {
+    background: var(--simon-green);
+    border-radius: 12px 100% 12px 12px;
+}
+
+.simon-pad-blue {
+    background: var(--simon-blue);
+    border-radius: 12px 12px 12px 100%;
+}
+
+.simon-pad-yellow {
+    background: var(--simon-yellow);
+    border-radius: 12px 12px 100% 12px;
+}
+
+.simon-pad-red.lit {
+    background: var(--simon-red-light);
+    box-shadow: 0 0 40px var(--simon-red-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-green.lit {
+    background: var(--simon-green-light);
+    box-shadow: 0 0 40px var(--simon-green-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-blue.lit {
+    background: var(--simon-blue-light);
+    box-shadow: 0 0 40px var(--simon-blue-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-yellow.lit {
+    background: var(--simon-yellow-light);
+    box-shadow: 0 0 40px var(--simon-yellow-light);
+    transform: scale(1.03);
+}
+
+.simon-board.locked .simon-pad {
+    cursor: not-allowed;
+}
+
+.simon-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.simon-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+}
+
+.simon-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.simon-btn:active {
+    transform: translateY(0);
+}
+
+.simon-btn-secondary {
+    background: var(--surface-light);
+}
+
+.simon-btn-secondary:hover {
+    background: var(--surface);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .app-title {
+        font-size: 2rem;
+    }
+
+    .simon-board {
+        width: min(90vw, 340px);
+        height: min(90vw, 340px);
+        gap: 8px;
+    }
+
+    .simon-hud {
+        gap: 1.25rem;
+        padding: 0.75rem 1.25rem;
+    }
+}
