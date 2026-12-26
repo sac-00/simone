@@ -31,6 +31,8 @@ body {
     background: var(--bg-dark);
     color: var(--text-primary);
     min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -39,11 +41,13 @@ body {
 /* ===== Header ===== */
 .app-header {
     text-align: center;
-    padding: 2rem 1rem 1rem;
+    width: 100%;
+    padding: clamp(1rem, 4vw, 2rem) 1rem 1rem;
 }
 
 .app-title {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 8vw, 2.5rem);
+    line-height: 1.1;
     font-weight: 800;
     background: linear-gradient(135deg, var(--simon-red), var(--simon-yellow), var(--simon-green), var(--simon-blue));
     -webkit-background-clip: text;
@@ -54,7 +58,7 @@ body {
 
 .app-subtitle {
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
     margin-top: 0.25rem;
 }
 
@@ -62,8 +66,10 @@ body {
 #app {
     width: 100%;
     max-width: 900px;
+    min-width: 0;
+    min-height: 0;
     flex: 1;
-    padding: 1rem;
+    padding: clamp(0.75rem, 2vw, 1rem);
     display: flex;
     flex-direction: column;
 }
@@ -72,6 +78,8 @@ body {
     display: none;
     flex: 1;
     flex-direction: column;
+    min-width: 0;
+    min-height: 0;
 }
 
 .screen.active {
@@ -80,27 +88,29 @@ body {
 
 .screen-title {
     text-align: center;
-    font-size: 1.4rem;
+    font-size: clamp(1.2rem, 4vw, 1.4rem);
     font-weight: 600;
-    margin-bottom: 1.5rem;
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
     color: var(--text-secondary);
 }
 
 /* ===== Menu / Games Grid ===== */
 .games-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.25rem;
-    padding: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    padding: 0;
 }
 
 .game-card {
+    min-width: 0;
     background: var(--surface);
     border: 2px solid transparent;
     border-radius: var(--border-radius);
-    padding: 1.75rem 1.5rem;
+    padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1rem, 3vw, 1.5rem);
     text-align: center;
     cursor: pointer;
+    touch-action: manipulation;
     transition: transform var(--transition), border-color var(--transition), background var(--transition);
 }
 
@@ -162,6 +172,7 @@ body {
     font-size: 0.875rem;
     color: var(--text-secondary);
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 /* ===== Game Screen ===== */
@@ -173,7 +184,10 @@ body {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
+    max-width: 100%;
     background: var(--surface);
     color: var(--text-primary);
     border: 1px solid var(--surface-light);
@@ -182,6 +196,7 @@ body {
     font-size: 0.95rem;
     font-family: inherit;
     cursor: pointer;
+    touch-action: manipulation;
     margin-bottom: 1rem;
     transition: background var(--transition), border-color var(--transition);
 }
@@ -201,6 +216,9 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
 }
 
 /* ===== Simon Game ===== */
@@ -208,17 +226,21 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: clamp(0.75rem, 2.5vh, 1.5rem);
     width: 100%;
+    max-width: 100%;
 }
 
 .simon-hud {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 2rem;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 2rem);
+    max-width: 100%;
     background: var(--surface);
     border-radius: var(--border-radius);
-    padding: 0.75rem 2rem;
+    padding: 0.75rem clamp(1rem, 4vw, 2rem);
 }
 
 .simon-score-label {
@@ -229,7 +251,7 @@ body {
 }
 
 .simon-score-value {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 6vw, 2rem);
     font-weight: 800;
     text-align: center;
     line-height: 1.1;
@@ -239,22 +261,30 @@ body {
     font-size: 1rem;
     color: var(--text-secondary);
     min-height: 1.5rem;
+    max-width: 100%;
+    padding-inline: 0.5rem;
     text-align: center;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .simon-board {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 12px;
-    width: min(80vw, 380px);
-    height: min(80vw, 380px);
+    gap: clamp(8px, 2vw, 12px);
+    width: min(80vw, 380px, 55vh);
+    width: min(80vw, 380px, 55dvh);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    flex-shrink: 0;
 }
 
 .simon-pad {
     border: none;
     cursor: pointer;
+    touch-action: manipulation;
     transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
     outline: none;
     -webkit-tap-highlight-color: transparent;
@@ -314,19 +344,24 @@ body {
 
 .simon-controls {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
+    width: 100%;
 }
 
 .simon-btn {
+    min-height: 44px;
     background: var(--accent);
     color: white;
     border: none;
     border-radius: 10px;
-    padding: 0.75rem 2rem;
+    padding: 0.75rem clamp(1.25rem, 4vw, 2rem);
     font-size: 1rem;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
+    touch-action: manipulation;
     transition: background var(--transition), transform var(--transition);
 }
 
@@ -349,18 +384,170 @@ body {
 
 /* ===== Responsive ===== */
 @media (max-width: 480px) {
+    .app-header {
+        padding: 1rem 0.75rem 0.75rem;
+    }
+
     .app-title {
-        font-size: 2rem;
+        font-size: clamp(1.75rem, 10vw, 2rem);
+    }
+
+    #app {
+        padding: 0.75rem;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        padding: 1.25rem 1rem;
+    }
+
+    .simon-wrapper {
+        gap: 1rem;
     }
 
     .simon-board {
-        width: min(90vw, 340px);
-        height: min(90vw, 340px);
+        width: min(90vw, 340px, 50vh);
+        width: min(90vw, 340px, 50dvh);
         gap: 8px;
     }
 
     .simon-hud {
         gap: 1.25rem;
         padding: 0.75rem 1.25rem;
+    }
+
+    .simon-btn {
+        flex: 1;
+        max-width: 280px;
+    }
+}
+
+@media (max-height: 700px) {
+    .app-header {
+        padding-top: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .app-subtitle {
+        display: none;
+    }
+
+    #app {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .back-button {
+        margin-bottom: 0.5rem;
+    }
+
+    .simon-wrapper {
+        gap: 0.65rem;
+    }
+
+    .simon-hud {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .simon-score-value {
+        font-size: 1.5rem;
+    }
+
+    .simon-board {
+        width: min(90vw, 340px, 46vh);
+        width: min(90vw, 340px, 46dvh);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .app-header {
+        padding: 0.5rem 1rem 0.25rem;
+    }
+
+    .app-title {
+        font-size: 1.75rem;
+    }
+
+    #app {
+        padding: 0.5rem 1rem;
+    }
+
+    .back-button {
+        min-height: 40px;
+        margin-bottom: 0.5rem;
+    }
+
+    .simon-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(120px, 240px);
+        grid-template-areas:
+            "board hud"
+            "board status"
+            "board controls";
+        align-items: center;
+        justify-items: center;
+        justify-content: center;
+        gap: 0.65rem 1.5rem;
+        width: min(100%, 720px);
+        margin: auto;
+    }
+
+    .simon-hud {
+        grid-area: hud;
+    }
+
+    .simon-status {
+        grid-area: status;
+    }
+
+    .simon-board {
+        grid-area: board;
+        width: min(48vw, 60vh, 380px);
+        width: min(48vw, 60dvh, 380px);
+    }
+
+    .simon-controls {
+        grid-area: controls;
+    }
+}
+
+@media (hover: none) {
+    .game-card:hover {
+        transform: none;
+        border-color: transparent;
+        background: var(--surface);
+    }
+
+    .back-button:hover {
+        background: var(--surface);
+        border-color: var(--surface-light);
+    }
+
+    .simon-btn:hover {
+        background: var(--accent);
+        transform: none;
+    }
+
+    .simon-btn-secondary:hover {
+        background: var(--surface-light);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .back-button,
+    .simon-pad,
+    .simon-btn {
+        transition: none;
+    }
+
+    .game-card:hover,
+    .simon-btn:hover,
+    .simon-pad.lit {
+        transform: none;
     }
 }
