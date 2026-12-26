@@ -129,7 +129,10 @@ const SimonGame = (() => {
     }
 
     function handlePadClick(color) {
-        if (!acceptingInput) return;
+        if (!acceptingInput) {
+            playTone(color, 150);
+            return;
+        }
 
         lightPad(color, 300);
 
@@ -173,6 +176,9 @@ const SimonGame = (() => {
     function startGame() {
         clearTimers();
         ensureAudio();
+        playTone('green', 120);
+        const soundTimer = setTimeout(() => playTone('yellow', 180), 120);
+        timers.push(soundTimer);
         sequence = [];
         playerIndex = 0;
         score = 0;
