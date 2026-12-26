@@ -22,6 +22,8 @@
     --simon-green-light: #5dffa0;
     --simon-blue-light: #6bc5ff;
     --simon-yellow-light: #fff36b;
+    --simon-nine: #6c63ff;
+    --simon-nine-light: #a5a0ff;
     --border-radius: 16px;
     --transition: 0.2s ease;
 }
@@ -152,6 +154,12 @@ body {
     height: 64px;
 }
 
+.simon9-icon {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+}
+
 .simon-dot {
     border-radius: 50%;
     display: block;
@@ -161,6 +169,7 @@ body {
 .simon-dot-green  { background: var(--simon-green); }
 .simon-dot-blue   { background: var(--simon-blue); }
 .simon-dot-yellow { background: var(--simon-yellow); }
+.simon-dot-nine   { background: var(--simon-nine); }
 
 .game-card-title {
     font-size: 1.25rem;
@@ -281,6 +290,11 @@ body {
     flex-shrink: 0;
 }
 
+.simon-board-nine {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
 .simon-pad {
     border: none;
     cursor: pointer;
@@ -312,6 +326,17 @@ body {
 .simon-pad-yellow {
     background: var(--simon-yellow);
     border-radius: 12px 12px 100% 12px;
+}
+
+.simon-pad-nine {
+    background: var(--simon-nine);
+    border-radius: 12px;
+}
+
+.simon-pad-nine.lit {
+    background: var(--simon-nine-light);
+    box-shadow: 0 0 40px var(--simon-nine-light);
+    transform: scale(1.03);
 }
 
 .simon-pad-red.lit {

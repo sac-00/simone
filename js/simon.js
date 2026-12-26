@@ -3,16 +3,9 @@
  * Classic memory game: repeat the growing sequence of colors and sounds.
  */
 
-const SimonGame = (() => {
-    const COLORS = ['red', 'green', 'blue', 'yellow'];
-
-    // One frequency per pad (musical notes: E4, A4, C#5, E5)
-    const FREQUENCIES = {
-        red: 329.63,
-        green: 440.0,
-        blue: 554.37,
-        yellow: 659.25,
-    };
+const createSimonGame = (config) => {
+    const padIds = config.pads.map(pad => pad.id);
+    const frequencies = Object.fromEntries(config.pads.map(pad => [pad.id, pad.frequency]));
 
     const BASE_TEMPO = 600; // ms per step at score 0
     const MIN_TEMPO = 200;  // fastest playback
@@ -46,12 +39,12 @@ const SimonGame = (() => {
         }
     }
 
-    function playTone(color, duration) {
+    function playTone(padId, duration) {
         ensureAudio();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.value = FREQUENCIES[color];
+        osc.frequency.value = frequencies[padId];
         gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
         osc.connect(gain);
@@ -75,10 +68,10 @@ const SimonGame = (() => {
         osc.stop(audioCtx.currentTime + 0.5);
     }
 
-    function lightPad(color, duration) {
-        const pad = pads[color];
+    function lightPad(padId, duration) {
+        const pad = pads[padId];
         pad.classList.add('lit');
-        playTone(color, duration);
+        playTone(padId, duration);
         const t = setTimeout(() => pad.classList.remove('lit'), duration);
         timers.push(t);
     }
@@ -92,7 +85,7 @@ const SimonGame = (() => {
     }
 
     function setLocked(locked) {
-        document.querySelector('.simon-board')?.classList.toggle('locked', locked);
+        container?.querySelector('.simon-board')?.classList.toggle('locked', locked);
     }
 
     function clearTimers() {
@@ -101,7 +94,7 @@ const SimonGame = (() => {
     }
 
     function nextRound() {
-        sequence.push(COLORS[Math.floor(Math.random() * 4)]);
+        sequence.push(padIds[Math.floor(Math.random() * padIds.length)]);
         playerIndex = 0;
         playSequence();
     }
@@ -114,8 +107,8 @@ const SimonGame = (() => {
         const t = tempo();
         const litDuration = Math.round(t * LIT_DURATION_RATIO);
 
-        sequence.forEach((color, i) => {
-            const timer = setTimeout(() => lightPad(color, litDuration), i * t);
+        sequence.forEach((padId, i) => {
+            const timer = setTimeout(() => lightPad(padId, litDuration), i * t);
             timers.push(timer);
         });
 
@@ -128,15 +121,15 @@ const SimonGame = (() => {
         timers.push(endTimer);
     }
 
-    function handlePadClick(color) {
+    function handlePadClick(padId) {
         if (!acceptingInput) {
-            playTone(color, 150);
+            playTone(padId, 150);
             return;
         }
 
-        lightPad(color, 300);
+        lightPad(padId, 300);
 
-        if (color === sequence[playerIndex]) {
+        if (padId === sequence[playerIndex]) {
             playerIndex++;
             if (playerIndex === sequence.length) {
                 // Round complete
@@ -162,9 +155,9 @@ const SimonGame = (() => {
         playErrorSound();
 
         // Flash all pads
-        COLORS.forEach(c => pads[c].classList.add('lit'));
+        padIds.forEach(id => pads[id].classList.add('lit'));
         const t1 = setTimeout(() => {
-            COLORS.forEach(c => pads[c].classList.remove('lit'));
+            padIds.forEach(id => pads[id].classList.remove('lit'));
         }, 400);
         timers.push(t1);
 
@@ -176,21 +169,23 @@ const SimonGame = (() => {
     function startGame() {
         clearTimers();
         ensureAudio();
-        playTone('green', 120);
-        const soundTimer = setTimeout(() => playTone('yellow', 180), 120);
+        playTone(config.startNotes[0], 120);
+        const soundTimer = setTimeout(() => playTone(config.startNotes[1], 180), 120);
         timers.push(soundTimer);
         sequence = [];
         playerIndex = 0;
         score = 0;
         updateScore();
         startBtn.style.display = 'none';
-        COLORS.forEach(c => pads[c].classList.remove('lit'));
+        padIds.forEach(id => pads[id].classList.remove('lit'));
         const t = setTimeout(nextRound, 500);
         timers.push(t);
     }
 
     function mount(el) {
         container = el;
+        const padMarkup = config.pads.map(pad => `
+                    <button class="simon-pad ${pad.className}" data-pad="${pad.id}" aria-label="${pad.label}"></button>`).join('');
         container.innerHTML = `
             <div class="simon-wrapper">
                 <div class="simon-hud">
@@ -204,11 +199,7 @@ const SimonGame = (() => {
                     </div>
                 </div>
                 <div class="simon-status" id="simon-status">Appuie sur Start pour jouer</div>
-                <div class="simon-board locked">
-                    <button class="simon-pad simon-pad-green" data-color="green" aria-label="Vert"></button>
-                    <button class="simon-pad simon-pad-red" data-color="red" aria-label="Rouge"></button>
-                    <button class="simon-pad simon-pad-yellow" data-color="yellow" aria-label="Jaune"></button>
-                    <button class="simon-pad simon-pad-blue" data-color="blue" aria-label="Bleu"></button>
+                <div class="simon-board ${config.boardClass} locked">${padMarkup}
                 </div>
                 <div class="simon-controls">
                     <button class="simon-btn" id="simon-start">Start</button>
@@ -218,9 +209,9 @@ const SimonGame = (() => {
 
         pads = {};
         container.querySelectorAll('.simon-pad').forEach(pad => {
-            const color = pad.dataset.color;
-            pads[color] = pad;
-            pad.addEventListener('click', () => handlePadClick(color));
+            const padId = pad.dataset.pad;
+            pads[padId] = pad;
+            pad.addEventListener('click', () => handlePadClick(padId));
         });
 
         statusEl = container.querySelector('#simon-status');
@@ -244,6 +235,34 @@ const SimonGame = (() => {
     }
 
     return { mount, unmount };
-})();
+};
+
+const SimonGame = createSimonGame({
+    boardClass: 'simon-board-classic',
+    startNotes: ['green', 'yellow'],
+    pads: [
+        { id: 'green', label: 'Vert', className: 'simon-pad-green', frequency: 440.0 },
+        { id: 'red', label: 'Rouge', className: 'simon-pad-red', frequency: 329.63 },
+        { id: 'yellow', label: 'Jaune', className: 'simon-pad-yellow', frequency: 659.25 },
+        { id: 'blue', label: 'Bleu', className: 'simon-pad-blue', frequency: 554.37 },
+    ],
+});
+
+const Simon9Game = createSimonGame({
+    boardClass: 'simon-board-nine',
+    startNotes: ['pad-0', 'pad-8'],
+    pads: [
+        { id: 'pad-0', label: 'Case 1', className: 'simon-pad-nine', frequency: 261.63 },
+        { id: 'pad-1', label: 'Case 2', className: 'simon-pad-nine', frequency: 293.66 },
+        { id: 'pad-2', label: 'Case 3', className: 'simon-pad-nine', frequency: 329.63 },
+        { id: 'pad-3', label: 'Case 4', className: 'simon-pad-nine', frequency: 349.23 },
+        { id: 'pad-4', label: 'Case 5', className: 'simon-pad-nine', frequency: 392.0 },
+        { id: 'pad-5', label: 'Case 6', className: 'simon-pad-nine', frequency: 440.0 },
+        { id: 'pad-6', label: 'Case 7', className: 'simon-pad-nine', frequency: 493.88 },
+        { id: 'pad-7', label: 'Case 8', className: 'simon-pad-nine', frequency: 523.25 },
+        { id: 'pad-8', label: 'Case 9', className: 'simon-pad-nine', frequency: 587.33 },
+    ],
+});
 
 App.registerGame('simon', SimonGame);
+App.registerGame('simon9', Simon9Game);

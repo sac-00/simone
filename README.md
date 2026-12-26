@@ -7,6 +7,7 @@ Une collection de jeux de mémoire jouables dans le navigateur, hébergée sur G
 | Jeu | Description |
 |-----|-------------|
 | **Simon** | Reproduis la séquence de couleurs et de sons qui s'allonge à chaque manche. Le tempo accélère au fil du score. |
+| **Simon 9 cases** | Variante sur une grille 3 × 3 : toutes les cases ont la même couleur et chacune possède sa propre note. |
 
 ## Lancer en local
 
@@ -31,10 +32,10 @@ Puis ouvre http://localhost:8000
 ```
 ├── index.html      # Point d'entrée, menu + conteneur de jeu
 ├── css/
-│   └── style.css   # Styles globaux et ceux du Simon
+│   └── style.css   # Styles globaux et ceux des jeux Simon
 └── js/
     ├── app.js      # Routeur menu <-> jeu, registre des jeux
-    └── simon.js    # Logique du jeu Simon (Web Audio API)
+    └── simon.js    # Moteur Simon configurable, variantes 4 et 9 cases (Web Audio API)
 ```
 
 ## Ajouter un nouveau jeu
