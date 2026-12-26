@@ -295,6 +295,17 @@ body {
     grid-template-rows: repeat(3, 1fr);
 }
 
+.simon-board-classic {
+    gap: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    clip-path: circle(50%);
+}
+
+.simon-board-classic .simon-pad {
+    border-radius: 0;
+}
+
 .simon-pad {
     border: none;
     cursor: pointer;
