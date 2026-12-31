@@ -1,0 +1,625 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-darker: #16162a;
+    --surface: #252540;
+    --surface-light: #2d2d4a;
+    --text-primary: #eaeaf0;
+    --text-secondary: #9a9ab0;
+    --accent: #6c63ff;
+    --accent-hover: #5a52e0;
+    --simon-red: #e74c3c;
+    --simon-green: #2ecc71;
+    --simon-blue: #3498db;
+    --simon-yellow: #f1c40f;
+    --simon-red-light: #ff6b5b;
+    --simon-green-light: #5dffa0;
+    --simon-blue-light: #6bc5ff;
+    --simon-yellow-light: #fff36b;
+    --simon-nine: #6c63ff;
+    --simon-nine-light: #a5a0ff;
+    --border-radius: 16px;
+    --transition: 0.2s ease;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Header ===== */
+.app-header {
+    text-align: center;
+    width: 100%;
+    padding: clamp(1rem, 4vw, 2rem) 1rem 1rem;
+}
+
+.app-title {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--simon-red), var(--simon-yellow), var(--simon-green), var(--simon-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.05em;
+}
+
+.app-subtitle {
+    color: var(--text-secondary);
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    margin-top: 0.25rem;
+}
+
+/* ===== Screens ===== */
+#app {
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    padding: clamp(0.75rem, 2vw, 1rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen-title {
+    text-align: center;
+    font-size: clamp(1.2rem, 4vw, 1.4rem);
+    font-weight: 600;
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+    color: var(--text-secondary);
+}
+
+/* ===== Menu / Games Grid ===== */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    padding: 0;
+}
+
+.game-card {
+    min-width: 0;
+    background: var(--surface);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1rem, 3vw, 1.5rem);
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--surface-light);
+}
+
+.game-card-coming-soon {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.game-card-coming-soon:hover {
+    transform: none;
+    border-color: transparent;
+    background: var(--surface);
+}
+
+.game-card-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--text-secondary);
+}
+
+/* Simon icon: 2x2 grid of colored dots */
+.simon-icon {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6px;
+    width: 64px;
+    height: 64px;
+}
+
+.simon9-icon {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.simon-dot {
+    border-radius: 50%;
+    display: block;
+}
+
+.simon-dot-red    { background: var(--simon-red); }
+.simon-dot-green  { background: var(--simon-green); }
+.simon-dot-blue   { background: var(--simon-blue); }
+.simon-dot-yellow { background: var(--simon-yellow); }
+.simon-dot-nine   { background: var(--simon-nine); }
+
+.game-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.game-card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ===== Game Screen ===== */
+#game-screen {
+    position: relative;
+}
+
+.back-button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    max-width: 100%;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--surface-light);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    margin-bottom: 1rem;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.back-button:hover {
+    background: var(--surface-light);
+    border-color: var(--accent);
+}
+
+.back-arrow {
+    font-size: 1.1rem;
+}
+
+#game-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* ===== Simon Game ===== */
+.simon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5vh, 1.5rem);
+    width: 100%;
+    max-width: 100%;
+}
+
+.simon-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 2rem);
+    max-width: 100%;
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    padding: 0.75rem clamp(1rem, 4vw, 2rem);
+}
+
+.simon-score-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.simon-score-value {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.simon-status {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    min-height: 1.5rem;
+    max-width: 100%;
+    padding-inline: 0.5rem;
+    text-align: center;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.simon-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: clamp(8px, 2vw, 12px);
+    width: min(80vw, 380px, 55vh);
+    width: min(80vw, 380px, 55dvh);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+}
+
+.simon-board-nine {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.simon-board-classic {
+    grid-template-areas:
+        "green red"
+        "yellow blue";
+    gap: clamp(4px, 1.5vw, 8px);
+    padding: clamp(4px, 1.5vw, 8px);
+    background: var(--bg-darker);
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 50%;
+    overflow: hidden;
+    clip-path: circle(50% at 50% 50%);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 28%);
+}
+
+.simon-board-classic .simon-pad {
+    min-width: 0;
+    min-height: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+
+.simon-board-classic .simon-pad-green {
+    grid-area: green;
+    border-radius: 50% 18px 18px 18px;
+}
+
+.simon-board-classic .simon-pad-red {
+    grid-area: red;
+    border-radius: 18px 50% 18px 18px;
+}
+
+.simon-board-classic .simon-pad-yellow {
+    grid-area: yellow;
+    border-radius: 18px 18px 18px 50%;
+}
+
+.simon-board-classic .simon-pad-blue {
+    grid-area: blue;
+    border-radius: 18px 18px 50% 18px;
+}
+
+.simon-board-classic .simon-pad.lit {
+    transform: scale(1.02);
+}
+
+.simon-pad {
+    border: none;
+    cursor: pointer;
+    touch-action: none;
+    transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.simon-pad:focus-visible {
+    box-shadow: 0 0 0 3px var(--text-primary);
+}
+
+.simon-pad-red {
+    background: var(--simon-red);
+    border-radius: 100% 12px 12px 12px;
+}
+
+.simon-pad-green {
+    background: var(--simon-green);
+    border-radius: 12px 100% 12px 12px;
+}
+
+.simon-pad-blue {
+    background: var(--simon-blue);
+    border-radius: 12px 12px 12px 100%;
+}
+
+.simon-pad-yellow {
+    background: var(--simon-yellow);
+    border-radius: 12px 12px 100% 12px;
+}
+
+.simon-pad-nine {
+    background: var(--simon-nine);
+    border-radius: 12px;
+}
+
+.simon-pad-nine.lit {
+    background: var(--simon-nine-light);
+    box-shadow: 0 0 40px var(--simon-nine-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-red.lit {
+    background: var(--simon-red-light);
+    box-shadow: 0 0 40px var(--simon-red-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-green.lit {
+    background: var(--simon-green-light);
+    box-shadow: 0 0 40px var(--simon-green-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-blue.lit {
+    background: var(--simon-blue-light);
+    box-shadow: 0 0 40px var(--simon-blue-light);
+    transform: scale(1.03);
+}
+
+.simon-pad-yellow.lit {
+    background: var(--simon-yellow-light);
+    box-shadow: 0 0 40px var(--simon-yellow-light);
+    transform: scale(1.03);
+}
+
+.simon-board.locked .simon-pad {
+    cursor: not-allowed;
+}
+
+.simon-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.simon-btn {
+    min-height: 44px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem clamp(1.25rem, 4vw, 2rem);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background var(--transition), transform var(--transition);
+}
+
+.simon-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.simon-btn:active {
+    transform: translateY(0);
+}
+
+.simon-btn-secondary {
+    background: var(--surface-light);
+}
+
+.simon-btn-secondary:hover {
+    background: var(--surface);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .app-header {
+        padding: 1rem 0.75rem 0.75rem;
+    }
+
+    .app-title {
+        font-size: clamp(1.75rem, 10vw, 2rem);
+    }
+
+    #app {
+        padding: 0.75rem;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        padding: 1.25rem 1rem;
+    }
+
+    .simon-wrapper {
+        gap: 1rem;
+    }
+
+    .simon-board {
+        width: min(90vw, 340px, 50vh);
+        width: min(90vw, 340px, 50dvh);
+        gap: 8px;
+    }
+
+    .simon-hud {
+        gap: 1.25rem;
+        padding: 0.75rem 1.25rem;
+    }
+
+    .simon-btn {
+        flex: 1;
+        max-width: 280px;
+    }
+}
+
+@media (max-height: 700px) {
+    .app-header {
+        padding-top: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .app-subtitle {
+        display: none;
+    }
+
+    #app {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .back-button {
+        margin-bottom: 0.5rem;
+    }
+
+    .simon-wrapper {
+        gap: 0.65rem;
+    }
+
+    .simon-hud {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .simon-score-value {
+        font-size: 1.5rem;
+    }
+
+    .simon-board {
+        width: min(90vw, 340px, 46vh);
+        width: min(90vw, 340px, 46dvh);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .app-header {
+        padding: 0.5rem 1rem 0.25rem;
+    }
+
+    .app-title {
+        font-size: 1.75rem;
+    }
+
+    #app {
+        padding: 0.5rem 1rem;
+    }
+
+    .back-button {
+        min-height: 40px;
+        margin-bottom: 0.5rem;
+    }
+
+    .simon-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(120px, 240px);
+        grid-template-areas:
+            "board hud"
+            "board status"
+            "board controls";
+        align-items: center;
+        justify-items: center;
+        justify-content: center;
+        gap: 0.65rem 1.5rem;
+        width: min(100%, 720px);
+        margin: auto;
+    }
+
+    .simon-hud {
+        grid-area: hud;
+    }
+
+    .simon-status {
+        grid-area: status;
+    }
+
+    .simon-board {
+        grid-area: board;
+        width: min(48vw, 60vh, 380px);
+        width: min(48vw, 60dvh, 380px);
+    }
+
+    .simon-controls {
+        grid-area: controls;
+    }
+}
+
+@media (hover: none) {
+    .game-card:hover {
+        transform: none;
+        border-color: transparent;
+        background: var(--surface);
+    }
+
+    .back-button:hover {
+        background: var(--surface);
+        border-color: var(--surface-light);
+    }
+
+    .simon-btn:hover {
+        background: var(--accent);
+        transform: none;
+    }
+
+    .simon-btn-secondary:hover {
+        background: var(--surface-light);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .back-button,
+    .simon-pad,
+    .simon-btn {
+        transition: none;
+    }
+
+    .game-card:hover,
+    .simon-btn:hover,
+    .simon-pad.lit {
+        transform: none;
+    }
+}

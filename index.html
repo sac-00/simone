@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simone - Jeux de mémoire</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="app-title">Simone</h1>
+        <p class="app-subtitle">Jeux de mémoire</p>
+    </header>
+
+    <main id="app">
+        <!-- Menu Screen -->
+        <section id="menu-screen" class="screen active">
+            <h2 class="screen-title">Choisis ton jeu</h2>
+            <div class="games-grid">
+                <div class="game-card" data-game="simon">
+                    <div class="game-card-icon simon-icon">
+                        <span class="simon-dot simon-dot-red"></span>
+                        <span class="simon-dot simon-dot-green"></span>
+                        <span class="simon-dot simon-dot-blue"></span>
+                        <span class="simon-dot simon-dot-yellow"></span>
+                    </div>
+                    <h3 class="game-card-title">Simon</h3>
+                    <p class="game-card-desc">Reproduis la séquence de couleurs et de sons.</p>
+                </div>
+                <div class="game-card" data-game="simon9">
+                    <div class="game-card-icon simon-icon simon9-icon">
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                        <span class="simon-dot simon-dot-nine"></span>
+                    </div>
+                    <h3 class="game-card-title">Simon 9 cases</h3>
+                    <p class="game-card-desc">Reproduis la séquence sur une grille 3 × 3, avec un son différent par case.</p>
+                </div>
+                <!-- More games coming soon -->
+                <div class="game-card game-card-coming-soon">
+                    <div class="game-card-icon">?</div>
+                    <h3 class="game-card-title">Bientôt...</h3>
+                    <p class="game-card-desc">D'autres jeux de mémoire arrivent.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <button id="back-button" class="back-button" aria-label="Retour au menu">
+                <span class="back-arrow">←</span> Menu
+            </button>
+            <div id="game-container"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/simon.js"></script>
+</body>
+</html>
