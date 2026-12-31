@@ -25,6 +25,7 @@ const createSimonGame = (config) => {
     let acceptingInput = false; // true while waiting for the player
     let audioCtx = null;
     let timers = [];
+    let randomBag = [];
 
     function tempo() {
         return Math.max(MIN_TEMPO, BASE_TEMPO - score * 25);
@@ -93,8 +94,22 @@ const createSimonGame = (config) => {
         timers = [];
     }
 
+    function randomPadId() {
+        if (!config.ensureAllPads) {
+            return padIds[Math.floor(Math.random() * padIds.length)];
+        }
+        if (randomBag.length === 0) {
+            randomBag = [...padIds];
+            for (let i = randomBag.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [randomBag[i], randomBag[j]] = [randomBag[j], randomBag[i]];
+            }
+        }
+        return randomBag.pop();
+    }
+
     function nextRound() {
-        sequence.push(padIds[Math.floor(Math.random() * padIds.length)]);
+        sequence.push(randomPadId());
         playerIndex = 0;
         playSequence();
     }
@@ -173,6 +188,7 @@ const createSimonGame = (config) => {
         const soundTimer = setTimeout(() => playTone(config.startNotes[1], 180), 120);
         timers.push(soundTimer);
         sequence = [];
+        randomBag = [];
         playerIndex = 0;
         score = 0;
         updateScore();
@@ -239,6 +255,7 @@ const createSimonGame = (config) => {
 
 const SimonGame = createSimonGame({
     boardClass: 'simon-board-classic',
+    ensureAllPads: true,
     startNotes: ['green', 'yellow'],
     pads: [
         { id: 'green', label: 'Vert', className: 'simon-pad-green', frequency: 440.0 },
